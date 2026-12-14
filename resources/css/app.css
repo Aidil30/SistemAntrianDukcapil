@@ -1,0 +1,204 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.6);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(51, 65, 85, 0.8);
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(71, 85, 105, 1);
+}
+
+/* Running Marquee Animation */
+@keyframes marquee {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+.animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    will-change: transform;
+    animation: marquee 45s linear infinite;
+}
+
+.animate-marquee:hover {
+    animation-play-state: paused;
+}
+
+/* Queue Call Pulse Animation */
+@keyframes queue-highlight {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 10px 25px rgba(59, 130, 246, 0.4));
+    }
+    50% {
+        transform: scale(1.04);
+        filter: drop-shadow(0 0 35px rgba(59, 130, 246, 0.85));
+    }
+}
+
+.animate-call-pulse {
+    animation: queue-highlight 1.4s ease-in-out 3;
+}
+
+/* Compact print layout for a 58 mm thermal roll. */
+@media print {
+    @page {
+        size: 58mm 90mm;
+        margin: 0;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    body > header,
+    body > main > * {
+        display: none !important;
+    }
+
+    body > main > #ticket {
+        display: block !important;
+    }
+
+    .ticket-content {
+        width: 58mm;
+        box-sizing: border-box;
+        padding: 2.5mm 2.75mm;
+        font-family: Arial, Helvetica, sans-serif;
+        text-align: center;
+        color: #000 !important;
+        font-weight: 700;
+    }
+
+    .ticket-header {
+        font-size: 13pt;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        margin: 0;
+    }
+
+    .ticket-sub {
+        font-size: 9.5pt;
+        color: #000 !important;
+        font-weight: 700;
+        margin: 0.5mm 0 0;
+    }
+
+    .ticket-site {
+        font-size: 8.5pt;
+        font-weight: 800;
+        letter-spacing: 0;
+        margin: 1mm 0 0;
+    }
+
+    .ticket-divider {
+        width: 100%;
+        border-top: 0.4mm dashed #000;
+        margin: 2mm 0;
+    }
+
+    .ticket-label {
+        font-size: 11.5pt;
+        font-weight: 900;
+        margin: 0;
+        letter-spacing: 0.8px;
+    }
+
+    .ticket-queue {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .ticket-queue > strong {
+        font-size: 46pt;
+        font-weight: 900;
+        line-height: 1;
+        margin: 0.75mm 0;
+        letter-spacing: 1px;
+    }
+
+    .ticket-meja {
+        display: inline-block;
+        font-size: 15pt;
+        font-weight: 900;
+        margin: 0;
+        padding: 0.75mm 2.5mm;
+        border: 0.4mm solid #000;
+    }
+
+    .ticket-service {
+        max-width: 100%;
+        font-size: 10.5pt;
+        font-weight: 900;
+        margin: 1mm 0 0;
+        line-height: 1.1;
+        text-transform: uppercase;
+        overflow-wrap: anywhere;
+    }
+
+    .ticket-date {
+        max-width: 100%;
+        color: #000 !important;
+        font-size: 6.5pt;
+        font-weight: 700;
+        line-height: 1.15;
+        margin: 2mm 0 0;
+        white-space: nowrap;
+        overflow-wrap: anywhere;
+    }
+
+    .ticket-contact {
+        box-sizing: border-box;
+        font-size: 9pt;
+        font-weight: 700;
+        line-height: 1.1;
+        margin: 0;
+        width: 100%;
+    }
+
+    .ticket-contact p {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 1mm;
+        line-height: inherit;
+        margin: 0;
+    }
+
+    .ticket-contact strong {
+        font-size: inherit;
+        font-weight: 900;
+        letter-spacing: 0;
+        line-height: inherit;
+        margin: 0;
+    }
+}
